@@ -1,0 +1,99 @@
+/* Light "frosted glass" theme. Active when <html data-theme="light"> (Light / Dark switch).
+   The dark theme (style.css) stays the default. */
+
+html[data-theme="light"] {
+  --bg: #eef1f6;
+  --bg-2: rgba(255, 255, 255, .55);     /* glass panels */
+  --panel: rgba(255, 255, 255, .72);    /* fields, buttons */
+  --line: rgba(15, 20, 32, .1);
+  --text: #0f1420;
+  --muted: #4a5263;
+  --accent: #ffd60a;
+  --accent-ink: #8a6a00;                /* dark yellow, readable on white */
+  --ok: #148a52;
+  --err: #d13a3a;
+  --glass-border: 1px solid rgba(255, 255, 255, .85);
+  --glass-blur: blur(24px) saturate(1.6);
+  --glass-shadow: 0 10px 32px rgba(20, 30, 60, .08);
+  --hover: rgba(15, 20, 32, .07);
+  color-scheme: light;
+}
+
+/* Background: the neon colors (pink, cyan) and a bit of yellow, very diffuse, behind the glass. */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(40vmax 40vmax at 5% 0%, rgba(255, 79, 208, .26), transparent 70%),
+    radial-gradient(38vmax 38vmax at 100% 45%, rgba(60, 200, 255, .28), transparent 70%),
+    radial-gradient(30vmax 30vmax at 25% 100%, rgba(255, 214, 10, .2), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Glass panels */
+html[data-theme="light"] :is(.add, .jobs li, .suggest, .pa-side, .p-top, #player .controls, .p-card, .toast, .invite,
+  .g-card, .g-item, .g-now, .g-request, .song:hover, .song:focus-visible) {
+  background: var(--bg-2);
+  border: var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+html[data-theme="light"] .add, html[data-theme="light"] .pa-side { border-radius: 26px; }
+html[data-theme="light"] .suggest { background: rgba(255, 255, 255, .85); box-shadow: 0 24px 60px rgba(20, 30, 60, .18); }
+html[data-theme="light"] .p-top { margin: 1rem 1rem 0; border-radius: 22px; }
+html[data-theme="light"] #player .controls { margin: 0 1rem 1rem; border-radius: 24px; }
+html[data-theme="light"] .p-card { padding: .6rem .9rem .6rem .6rem; border-radius: 18px; }
+
+/* Hovers (#1f2533 in dark mode) */
+html[data-theme="light"] :is(.icon-btn, .chip, .job-del, .badge-btn, .g-add):hover,
+html[data-theme="light"] :is(.suggest li:hover, .suggest li.active) { background: var(--hover); }
+
+/* Buttons */
+html[data-theme="light"] .btn:not(.btn-accent):not(.btn-party) { border: var(--glass-border); }
+html[data-theme="light"] .btn-accent { box-shadow: 0 6px 18px rgba(255, 190, 0, .35); }
+html[data-theme="light"] .g-add { background: var(--text); color: var(--accent); }
+html[data-theme="light"] .g-add:hover { background: #2a3142; }
+html[data-theme="light"] .g-add:disabled { background: var(--panel); color: var(--muted); }
+
+/* Yellow text: unreadable on white → dark yellow, or a highlighter */
+html[data-theme="light"] :is(.chip-accent, .badge.warn, .badge-btn, .pa-queue .what.run, .invite-warn,
+  .g-item .st.run, .g-item .pos) { color: var(--accent-ink); }
+html[data-theme="light"] .badge.ok { color: var(--text); }
+html[data-theme="light"] .p-singer b { color: var(--text); background: linear-gradient(transparent 55%, var(--accent) 55%); }
+html[data-theme="light"] .pa-idle h1 em { color: var(--text); background: linear-gradient(transparent 60%, var(--accent) 60%, var(--accent) 92%, transparent 92%); }
+html[data-theme="light"] .g-queue li.me { color: var(--text); font-weight: 600; }
+html[data-theme="light"] .g-queue li.me::before { color: var(--accent-ink); }
+
+/* Lyrics: the sung word stays dark, the yellow goes under it like a highlighter */
+html[data-theme="light"] .line.active .w {
+  -webkit-text-fill-color: var(--text);
+  -webkit-background-clip: border-box; background-clip: border-box;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 88% / calc(var(--p) * 100%) 40%;
+}
+html[data-theme="light"] .countdown span { background: var(--text); }
+
+/* Background cover: lightened instead of darkened */
+html[data-theme="light"] .art-bg { filter: blur(90px) saturate(1.5); }
+html[data-theme="light"] .art-bg::after { background: rgba(246, 247, 251, .62); }
+
+html[data-theme="light"] .invite::backdrop { background: rgba(225, 230, 240, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html[data-theme="light"] .g-turn.soon { background: var(--bg-2); border: var(--glass-border); }
+
+/* ------------------------------------------------ Light / Dark switch */
+.theme-switch {
+  display: inline-flex; align-items: center; gap: .15rem; padding: 3px; min-height: 40px;
+  border-radius: 999px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer;
+}
+.theme-switch span {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem; border-radius: 999px;
+  font-size: .88rem; font-weight: 600; transition: background .2s, color .2s;
+}
+.theme-switch svg { width: 15px; height: 15px; }
+html:not([data-theme="light"]) .theme-switch .ts-dark,
+html[data-theme="light"] .theme-switch .ts-light { background: var(--text); color: var(--bg); }
+html[data-theme="light"] .theme-switch { border: var(--glass-border); }
+.theme-switch i { font-style: normal; }
+.g-head { gap: .6rem; }
+.g-head .theme-switch { margin-left: auto; }
+@media (max-width: 380px) { .g-head .theme-switch i { display: none; } }
+.lib-actions .theme-switch { min-height: 48px; }

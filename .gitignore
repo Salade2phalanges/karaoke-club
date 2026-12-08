@@ -1,0 +1,24 @@
+# Prepared songs: copyrighted audio and lyrics, never commit them
+songs/
+queue.json
+
+# Audio files, wherever they are
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.opus
+*.webm
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Misc
+*.zip
+.DS_Store
+Thumbs.db
+.env

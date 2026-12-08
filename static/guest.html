@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Karaoke Club — Add your song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Open+Sans:wght@500&display=swap" rel="stylesheet">
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guest.css">
+<link rel="stylesheet" href="/static/theme-light.css">
+</head>
+<body class="guest">
+
+<header class="g-head">
+  <div class="g-logo"><img src="/static/logo-sm.png" alt="Karaoke Club"></div>
+  <button type="button" class="theme-switch" data-theme-toggle role="switch" aria-checked="false" aria-label="Light mode"><span class="ts-dark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><i>Dark</i></span><span class="ts-light"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><i>Light</i></span></button>
+  <button id="me" class="g-me" hidden></button>
+</header>
+
+<!-- Step 0: the first name -->
+<section id="hello" class="g-card g-hello" hidden>
+  <h1>Hi! 🎤</h1>
+  <p>Your name will show on the screen when it's your turn.</p>
+  <form id="name-form" autocomplete="off">
+    <input id="name" maxlength="40" placeholder="Your first name" required autofocus>
+    <button class="btn btn-accent">Let's go</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <section id="now" class="g-now" hidden></section>
+
+  <section id="turn" class="g-turn" hidden></section>
+
+  <section class="g-section">
+    <h2>Add a song</h2>
+    <input id="search" type="search" placeholder="Artist or title…" autocomplete="off" enterkeyhint="search">
+    <ul id="results" class="g-list"></ul>
+    <div id="online-box" hidden>
+      <h3 class="g-sub">To prepare <span class="g-muted">· 2 to 5 minutes</span></h3>
+      <ul id="online" class="g-list"></ul>
+    </div>
+    <div id="request" class="g-request" hidden>
+      <p>Not in the list? We can still try.</p>
+      <button id="request-btn" class="btn btn-accent"></button>
+      <p class="g-hint">Type “Artist - Title” to find the right version.</p>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <h2>My songs</h2>
+    <ul id="mine" class="g-list"></ul>
+    <p id="mine-empty" class="g-muted">Nothing yet. Pick a song above!</p>
+  </section>
+
+  <section class="g-section">
+    <h2>The queue <span id="q-count" class="count"></span></h2>
+    <ol id="queue" class="g-queue"></ol>
+    <p id="queue-empty" class="g-muted">The queue is empty: now's your chance!</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/guest.js"></script>
+</body>
+</html>
