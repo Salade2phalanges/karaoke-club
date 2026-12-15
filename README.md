@@ -52,7 +52,7 @@ You need **Python 3.10 or newer** (3.11 recommended) and **ffmpeg**:
 - Linux: `sudo apt install ffmpeg`
 
 ```bash
-git clone https://github.com/<your-account>/karaoke-club.git
+git clone https://github.com/Salade2phalanges/karaoke-club.git
 cd karaoke-club
 python -m venv .venv
 source .venv/bin/activate        # Windows (cmd): .venv\Scripts\activate.bat
